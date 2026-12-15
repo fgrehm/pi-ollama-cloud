@@ -280,6 +280,20 @@ describe("GENERATED_MODELS", () => {
     expect(GENERATED_MODELS.length).toBeGreaterThan(0);
   });
 
+  it("ships the same DeepSeek Flash 1214 metadata that a live refresh assembles", () => {
+    const id = "deepseek-v4.1-flash:1214";
+    const [live] = assembleModels({
+      [id]: rawModel({
+        capabilities: ["completion", "tools", "thinking", "vision"],
+        modelInfo: { "deepseek_v41.context_length": 1048576 },
+      }),
+    });
+
+    expect(live.maxTokens).toBe(393216);
+    expect(live.cost.input).toBeGreaterThan(0);
+    expect(GENERATED_MODELS.find((model) => model.id === id)).toEqual(live);
+  });
+
   it("ships the full explicit compat shape from buildCompat", () => {
     // The baked-in list must match assembleModels output so cold-start
     // users get the same compat contract as native refreshModels users.

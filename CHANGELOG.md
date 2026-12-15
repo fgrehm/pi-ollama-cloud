@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add `deepseek-v4.1-flash:1214` to the fallback catalog and record its 393216-token output limit, pricing, and reasoning options.
+
 ## [0.13.1] - 2026-10-21
 
 - Exclude Clef and Clef Flash families from the chat catalog and stored snapshots, and skip their chat-detail and max-token probes; these models use Ollama's `/v1/systemone` API, not chat completions.
